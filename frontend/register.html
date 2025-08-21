@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Register - TODO App{% endblock %}
+{% block content %}
+  <h1>Register</h1>
+  {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+  <form method="post" action="/register" class="card">
+    <label>Email</label>
+    <input type="email" name="email" required>
+     <link rel="stylesheet" href="/static/styles.css">
+    <label>Password (min 6 chars)</label>
+    <input type="password" name="password" minlength="6" required>
+    <button type="submit" class="btn">Register</button>
+  </form>
+  <p>Already have an account? <a href="/login">Login</a></p>
+{% endblock %}

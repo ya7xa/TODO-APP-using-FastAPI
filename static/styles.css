@@ -1,0 +1,30 @@
+/* static/styles.css - basic clean styling */
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; background: #f6f7fb; color: #222; }
+.container { width: 95%; max-width: 900px; margin: 0 auto; padding: 1rem; }
+.navbar { background: #2d3748; color: #fff; }
+.navbar .brand { color: #fff; text-decoration: none; font-weight: bold; }
+.navbar .container { display: flex; align-items: center; justify-content: space-between; }
+.footer { text-align: center; padding: 1rem 0; color: #777; }
+
+h1 { margin: 1rem 0; }
+.card { background: #fff; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); margin-bottom: 1rem; }
+label { display: block; margin: 0.25rem 0; }
+input { width: 100%; padding: 0.6rem; border: 1px solid #ddd; border-radius: 8px; }
+.btn { background: #2563eb; color: #fff; border: none; padding: 0.55rem 0.9rem; border-radius: 10px; cursor: pointer; }
+.btn:hover { opacity: 0.95; }
+.btn-secondary { background: #64748b; }
+.danger { background: #dc2626; }
+.alert { padding: 0.75rem; border-radius: 10px; margin-bottom: 1rem; }
+.alert.error { background: #fee2e2; color: #b91c1c; }
+.alert.info { background: #e0e7ff; color: #3730a3; }
+.grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 1rem; }
+.align-end { align-self: end; }
+.todo-list { list-style: none; padding: 0; margin: 0; }
+.todo-item { background: #fff; border-radius: 12px; padding: 0.75rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 0.5rem; }
+.todo-item.done { opacity: 0.7; }
+.todo-main { display: flex; align-items: center; gap: 0.75rem; }
+.todo-text { display: flex; flex-direction: column; }
+.todo-actions { display: flex; gap: 0.5rem; }
+.inline-form { display: flex; gap: 0.5rem; }
+.muted { color: #666; font-size: 0.9rem; }

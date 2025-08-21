@@ -1,0 +1,96 @@
+FastAPI TODO App
+
+A simple TODO application built with FastAPI, SQLAlchemy, and Jinja2 templates.
+Supports user registration, login/logout, and full CRUD operations for TODO items. Both web interface and API endpoints are available.
+
+Features
+
+User registration and login with hashed passwords
+
+JWT-based authentication (stored in secure cookies)
+
+Create, read, update, delete, and toggle completion of TODOs
+
+Web interface using Jinja2 templates
+
+API login endpoint for external clients
+
+SQLite database for storage (easily switchable)
+
+Tech Stack
+
+Backend: FastAPI
+
+Database: SQLAlchemy + SQLite
+
+Templates: Jinja2 (HTML pages)
+
+Authentication: JWT + password hashing (Passlib)
+
+Testing: Pytest (optional)
+
+Project Structure
+├── backend/
+│   ├── main.py          # FastAPI app entry point
+│   ├── routers.py       # All routes (login, register, todos)
+│   ├── models.py        # SQLAlchemy database models
+│   ├── database.py      # DB connection & session
+│   ├── crud.py          # CRUD functions for users and todos
+│   ├── auth.py          # Authentication helpers
+│   └── schemas.py       # Pydantic schemas
+├── frontend/
+│   ├── login.html
+│   ├── register.html
+│   └── todos.html
+├── static/
+│   └── style.css        # App styles
+├── tests/
+│   └── test_main.py     # Optional automated tests
+├── venv/                # Python virtual environment
+└── README.md
+
+Installation
+
+Clone the repository:
+
+git clone <repo-url>
+cd todoapp
+
+
+Create and activate a virtual environment:
+
+python3 -m venv venv
+source venv/bin/activate  # Linux/macOS
+venv\Scripts\activate     # Windows
+
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Running the App
+uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
+
+
+Open your browser at http://127.0.0.1:8000
+
+Access the login page, register a new user, and start creating TODOs
+
+
+/register → Register a new account
+
+/login → Login
+
+/todos → List, create, update, toggle, or delete TODOs
+
+API
+
+/api/login → POST JSON with email and password → returns JWT token
+
+Environment Variables
+
+COOKIE_SECURE=1 → Sends cookies only over HTTPS (recommended for production)
+
+License
+
+MIT License

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}TODO App{% endblock %}
+{% block content %}
+  <h1>Your TODOs</h1>
+
+  <section class="card">
+    <form method="post" action="/todos/create" class="grid">
+       <link rel="stylesheet" href="/static/styles.css">
+      <div>
+        <label>Title</label>
+        <input type="text" name="title" required>
+      </div>
+      <div>
+        <label>Description</label>
+        <input type="text" name="description">
+      </div>
+      <div class="align-end">
+        <button type="submit" class="btn">Add</button>
+      </div>
+    </form>
+  </section>
+
+  <section>
+    {% if todos|length == 0 %}
+      <p>No TODOs yet. Add one above 👆</p>
+    {% else %}
+      <ul class="todo-list">
+        {% for todo in todos %}
+          <li class="todo-item {% if todo.complete %}done{% endif %}">
+            <div class="todo-main">
+              <form method="post" action="/todos/{{ todo.id }}/toggle">
+                <button class="btn btn-secondary" type="submit">{% if todo.complete %}Undo{% else %}Done{% endif %}</button>
+              </form>
+              <div class="todo-text">
+                <strong>{{ todo.title }}</strong>
+                {% if todo.description %}<div class="muted">{{ todo.description }}</div>{% endif %}
+              </div>
+            </div>
+            <div class="todo-actions">
+              <form method="post" action="/todos/{{ todo.id }}/update" class="inline-form">
+                <input type="text" name="title" placeholder="New title">
+                <input type="text" name="description" placeholder="New description">
+                <button class="btn btn-secondary" type="submit">Update</button>
+              </form>
+              <form method="post" action="/todos/{{ todo.id }}/delete">
+                <button class="btn danger" type="submit">Delete</button>
+              </form>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+{% endblock %}
